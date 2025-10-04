@@ -1,0 +1,21 @@
+---
+# tasks file for rce-web
+- name: Install Apache and PHP
+  apt:
+    name:
+      - apache2
+      - php
+    update_cache: yes
+
+- name: Copy vulnerable PHP file
+  copy:
+    src: index.php
+    dest: /var/www/html/index.php
+    owner: www-data
+    group: www-data
+    mode: '0644'
+
+- name: Restart Apache2
+  service:
+    name: apache2
+    state: restarted
